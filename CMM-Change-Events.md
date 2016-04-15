@@ -1,3 +1,5 @@
+# Change Events
+
 Changes in model objects are modeled as `actions` — **change actions** —
 and expose _will_, _did_ and _rejected_ events.
 
