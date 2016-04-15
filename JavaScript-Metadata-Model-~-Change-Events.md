@@ -22,14 +22,17 @@ In contrast, _change actions_ are actions that _mutate_ a model object in some w
      ```js
      var model = new MyModel({foo: 0, bar: 0});
      ```
+
   1. Transactional mode is entered:
      ```js
      var changeset = model.beginChanges();
      ```
+
   1. The changeset knows its owner:
      ```js
      expect(changeset.owner).toBe(model);
      ```
+
   1. Several _mutable_ operations are perfomed _on the model_,
      and are translated into one or more `Change` objects,
      that are stored in the model's _current changeset_.
@@ -39,6 +42,7 @@ In contrast, _change actions_ are actions that _mutate_ a model object in some w
      model.set("bar", 2);
      model.set("bar", 3);
      ```
+
   1. Ideally, operation arguments that
      need to be converted and can result in errors,
      should performed immediately, and
@@ -48,6 +52,7 @@ In contrast, _change actions_ are actions that _mutate_ a model object in some w
      ```js
      expect(model.get("foo")).toBe(0);
      ```
+
   1. The changeset can be explicitly canceled, by calling:
      ```js
      changeset.cancel();
@@ -58,6 +63,7 @@ In contrast, _change actions_ are actions that _mutate_ a model object in some w
      ```js
      var actionResult = changeset.commit();
      ```
+
      The commit algorithm goes like this:
      1. emit the `will:change` event
         1. listeners can cancel the event
