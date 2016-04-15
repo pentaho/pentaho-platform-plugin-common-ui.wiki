@@ -1,5 +1,3 @@
-# Change Events
-
 Changes in model objects are modeled as `actions` — **change actions** —
 and expose _will_, _did_ and _rejected_ events.
 
@@ -21,17 +19,17 @@ In contrast, _change actions_ are actions that _mutate_ a model object in some w
 * Worflow
 
   1. Assume a complex object:
-    ```js
-    var model = new MyModel({foo: 0, bar: 0});
-    ```
+     ```js
+     var model = new MyModel({foo: 0, bar: 0});
+     ```
   1. Transactional mode is entered:
-    ```js
-    var changeset = model.beginChanges();
-    ```
+     ```js
+     var changeset = model.beginChanges();
+     ```
   1. The changeset knows its owner:
-    ```js
-    expect(changeset.owner).toBe(model);
-    ```
+     ```js
+     expect(changeset.owner).toBe(model);
+     ```
   1. Several _mutable_ operations are perfomed _on the model_,
      and are translated into one or more `Change` objects,
      that are stored in the model's _current changeset_.
