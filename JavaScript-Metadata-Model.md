@@ -4,6 +4,6 @@ What is the **Pentaho JavaScript Metadata Model** ?
 
 ## Design Documents
 
-[[Model Change Events|JavaScript Metadata Model ~ Change Events]]
+[[Instance Change Events|JavaScript Metadata Model ~ Change Events]]
 
-[[Configuration|JavaScript Metadata Model ~ Configuration]]
+[[Type Configuration|JavaScript Metadata Model ~ Configuration]]
