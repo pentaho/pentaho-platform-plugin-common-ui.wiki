@@ -1,5 +1,3 @@
-Pentaho JavaScript Metadata Model
-
 What is the **Pentaho JavaScript Metadata Model** ?
 
 ## Design Documents
