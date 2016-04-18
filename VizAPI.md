@@ -1,4 +1,4 @@
-Visualization API
+Pentaho Visualization API, v3.0
 
 ## Design Documents
 
