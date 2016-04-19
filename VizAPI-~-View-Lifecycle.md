@@ -10,20 +10,26 @@ The view is given a model instance of a supported model type at construction tim
 
 A single DOM node was considered sufficient.
 
-### Can a view's DOM node change throughout its life?
+### Can a view use a different root DOM node throughout its lifetime?
 
-It was also considered sufficient that a view's DOM node cannot change across its life — once created, rendering always takes place in the same node.
+We didn't find a use case where this feature would be important. We would support it solely in the name of flexibility.
+Supporting it, however, would require a View to manage additional states, like _attached_ and _detached_.
+So we chose simplicity, for now, and assumed that a view's DOM node cannot change.
 
 ### Who creates the view's DOM node?
 
-The best case is if a view creates its own DOM node:
+The best scenario is if a view creates its own DOM node:
 
 1. The view can decide on the best type of node (element or text), or element type.
-2. It makes it clear that the view owns the DOM node.
-3. The view knows that the element is fully his (instead of the dev having to figure out if it should append or replace the node's content)
-4. The view doesn't need to try to clear and reset a given element when disposed.
-5. The container will not reuse the node once the view is gone (or will so at its own risk — the view can have changed the node in many unexpected ways).
-6. The view renders in a detached DOM node, and thus the dev knows it should not try to access the parent node's details...
+2. It makes it clear to both the application and the view that:
+  1. it is the view that owns the DOM node
+  2. it is the view that chooses the type of DOM node
+  3. it is the view that sets the size of the DOM node
+  4. (initial) render takes place in a _detached_ DOM node
+     1. Generally, more performant
+     2. Should not try to access the parent node
+  5. there is no need to reset the DOM node when disposed (for reuse by others)
+  6. there is no need to reset a given DOM node before rendering to it (because it was just created)
 
 ### When is the DOM node is created?
 
