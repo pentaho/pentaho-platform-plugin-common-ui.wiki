@@ -218,7 +218,7 @@ Ordinal visual roles can visually represent order. What _order_?
    ```sql
    display "my/foo/viz" with
      "x" = group by family, product
-           order by ordinal(family) asc, ordinal(product) desc
+           order by family.ordinal asc, product.ordinal desc
    ```
  
 2. an explicit partial or total order of the values, given by a list of the values in the desired order:
@@ -226,7 +226,7 @@ Ordinal visual roles can visually represent order. What _order_?
    ```sql
    display "my/foo/viz" with
      "x" = group by family, product
-           order by ordinal(family) asc, order(product, ["good", "bad", "horrible"]) asc
+           order by family.ordinal asc, order(product, ["good", "bad", "horrible"]) asc
    ```
  
 3. the lexicographical order of the values' textual representation:
@@ -234,10 +234,10 @@ Ordinal visual roles can visually represent order. What _order_?
    ```sql
    display "my/foo/viz" with
      "x" = group by family, product
-           order by label(family) asc, label(product) asc
+           order by family.label asc, product.label asc
    ```
 
-4. the (natural) order of the value of an aggregation over each group:
+4. the (natural) order of the value of **an aggregation over each group**:
 
    ```sql
    display "my/foo/viz" with
@@ -339,7 +339,11 @@ The user would "drop" data properties in the desired one.
 While this could be convenient for the purposes of metadata separation, 
 it wouldn't be so much for the user.
 The user most likely prefers an explicit modal experience,
-through a single, "inteligent" visual role.
+through a single, "intelligent" visual role.
+
+While we could also leave to the user interface the job of giving the sense of a single visual role, 
+the model would still need to provide a way to know which visual roles were related and in what ways.
+Overall, the modal visual roles seem to be a good bet.
 
 ### Downcasting Data to a Lower Level Visual Role
 
@@ -357,12 +361,11 @@ to enable focusing on the distinct values and their order (ignoring distance and
 For a modal visual role, as described above,
 its measurement level is automatically chosen to match the measurement level of the associated data properties.
 Unfortunately, this strategy does not support the _downcast_ use case.
-The user should be able to override the automatically determined mode of a modal visual role.
+As such, the user should also be able to override the automatically determined mode of a modal visual role.
 
 The user would be able to specify a visual role's measurement level as one of:
 * `null` / auto — automatically chosen based on the measurement level of the associated data properties
-* qualitative (nominal/ordinal)
-* quantitative
+* one of the measurement levels supported by the visual role
 
 ## Implementation — JavaScript Classes
 
@@ -399,24 +402,28 @@ define(function() {
     var Complex = context.get("complex");
     
     return Complex.extend({
-      // Determines the current level (of measurement), if possible, or returns `undefined`.
-      // If `level` is not `null`, return that value.
-      // Auto value:
-      // If `attrs` has any elements, then:
+      // Computes the current level (of measurement), if possible, or returns `undefined`.
+      // If the `level` property value is not `null`, return that value.
+      // Otherwise return the auto value.
+      get levelCurrent(),
+      
+      // Computes the auto value.
+      // If `attrs` has no data properties:
+      //  * return undefined
+      // Otherwise:
+      // TODO: needs review to incorporate nominal/ordinal distinction
       //  * return "qualitative" if there is at least one "qualitative" data property, or else
       //  * return "quantitative" (there is at least one "quantitative" data property)
-      // Else, if there are no mapped data properties:
-      //  * return undefined
-      getCurrentLevel: function(),
-      
+      get levelAuto(),
+
       type: {
-        id: "pentaho/visual/role", // base, qualitative, quantitative, attribute
+        id: "pentaho/visual/role",
         props: [
           {name: "level", type: "pentaho/visual/role/level"}  // TODO: discrete domain refinement
           {name: "attrs", type: ["pentaho/visual/role/attribute"]}
         ],
         
-        // Possible measurement levels ("qualitative", "quantitative").
+        // Possible measurement levels ("nominal", "ordinal", "quantitative").
         // null is converted to an array having both levels.
         // string[]
         _levels: null,
@@ -449,17 +456,17 @@ define(function() {
 ### VisualRoleMappingAttribute
 
 Using the word _attribute_ in this context as synonymous with _data property_ so that the `attrs` property name
-can be used with more propriety...
+can be used with more propriety... (the name `props` would be equal to `Complex.Type#props` and become confusing).
 
 The current level of the containing `VisualRoleMapping` determines whether the `aggregate` attribute is applicable.
-When the measurement level is `"qualitative"`, `aggregate` does not apply (or would have to have a value like "group").
+When the measurement level is `"nominal"` or `"ordinal"`, `aggregate` does not apply (or would have to have a value like "group").
 When it is `"quantitative"`, it applies.
 
 No two `VisualRoleMappingAttribute` of a `VisualRoleMapping` can have the same `name` and `aggregate` combination. 
-However, a (primary) `key` composed of these two properties would not be a good choice as updates to key properties are not
-possible (or would be recognized as separate add and remove operations).
-Specifically, at least the `aggregate` property needs to be modifiable.
 
+Overriding `key` to be composed of these two properties would not be a good idea, as updates to key properties are not
+possible (or would be recognized as separate add and remove operations).
+At least the `aggregate` property needs to be modifiable.
 So it seems that in this case it is best to use the default `key`, based on the complex's `uid` and 
 leave the unique `name` and `aggregate` constraint to be enforced by the `validate` method.
 
@@ -523,7 +530,8 @@ define(["pentaho/visual/base"], function(modelFactory) {
 
 ## How to make access to `attrs` easier
 
-Being able to specify a custom base Property class that supports a direct `attrs` property?
+1. Being able to specify a custom base Property class that supports a direct `attrs` property?
+2. Adding a `visualRoles` attribute to `Complex.Type` that would have a simplified syntax for configuring `props.attrs`.
 
 ## Nested Visual Role Values and Bubbling
 
