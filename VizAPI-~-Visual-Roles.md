@@ -534,7 +534,31 @@ define(["pentaho/visual/base"], function(modelFactory) {
 ## How to make access to `attrs` easier
 
 1. Being able to specify a custom base Property class that supports a direct `attrs` property?
-2. Adding a `visualRoles` attribute to `Complex.Type` that would have a simplified syntax for configuring `props.attrs`.
+2. Adding a `visualRoles` attribute to `VisualModel.Type` that would have a simplified syntax for configuring `props.attrs`.
+   ```js
+   define(["pentaho/visual/base"], function(modelFactory) {
+      
+      return function(context) {
+        
+        var VisualModel = context.get(modelFactory);
+        
+        return VisualModel.extend({
+          type: {
+            id: "my/foo/viz"
+            visualRoles: [
+              {
+                name: "color",
+                label: "Color",
+                description: "The color visual role.",
+                type: "qualitative", // default
+                countMin: 1
+              }
+            ]
+          }
+        });
+      };
+    });
+   ```
 
 ## Nested Visual Role Values and Bubbling
 
