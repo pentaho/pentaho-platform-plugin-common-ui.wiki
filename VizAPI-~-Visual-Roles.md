@@ -535,8 +535,9 @@ define(["pentaho/visual/base"], function(modelFactory) {
 
 ## Nested Visual Role Values and Bubbling
 
-Visual roles are nested complexes and changes to its data properties' list will _not_
-be visible to the visual model, unless bubbling is implemented.
+A `VisualRoleMapping` contains a list of nested complexes, `VisualRoleMappingAttribute`.
+Changes to its `attrs` property or to its elements will _not_ be visible to the visual model, 
+unless **bubbling** is implemented.
 
 The new `isOwned` attribute of `Property` will give complexes the ability to have other complex-valued properties behave like list properties do:
 
@@ -545,6 +546,8 @@ The new `isOwned` attribute of `Property` will give complexes the ability to hav
 2. Have a reference back to the owner complex (`Complex#setOwnership(owner, prop)`).
 3. Calling `Complex#set(prop, value)` on the property, delegates to `Complex#configure(value)`.
 4. Events kind of "bubble" to the owner complex.
+
+Owned properties, however, only solve part of the problem.
 
 ## `dataType` attribute and type unions
 
@@ -579,7 +582,7 @@ The above `isOwned` concept allows access to the owner complex's other propertie
 
 For _qualitative_ visual roles that accept multiple data properties, 
 disparate data types can easily be supported,
-as long as implementations always take the string value of data properties. 
+**as long as implementations always take the string value of data properties**.
 
 For _quantitative_ visual roles that accept multiple data properties 
 these each generally generate multiple, separate series, 
@@ -591,8 +594,7 @@ Any consistency rules must be implemented by visualizations using the `validate`
 
 As an initial approach some duplication of the validation code would be allowed.
 
-1. Define `isValidInsert(pListName, dataPropBindInfo[, at])` at 
-   `pentaho.visual.base.Model#`.
+1. Define `pentaho.visual.base.Model#isValidInsert(pListName, visualRoleMappingAttribute[, at])`
    1. Alternatively, consider defining the method directly at `pentaho.type.Complex#`.
 2. Validate more or less the same:
   1. Referenced property is defined in `data`
@@ -610,7 +612,7 @@ It's a custom control anyway, so nesting is handled explicitly.
 We initially thought to use a generic metadata pairing scheme between a 
 visual role and data properties to assert their compatibility.
 
-Because this would be a kind of over-engeneering for a single use case,
+Because this would be a kind of over-engineering for a single use case,
 we've opted to see this case as a visual role subtype, 
 where an additional `geoRole` type attribute can be supported.
 
