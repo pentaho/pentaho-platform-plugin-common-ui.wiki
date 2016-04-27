@@ -1,3 +1,5 @@
+# Table Of Contents
+
 <!-- MarkdownTOC depth=0 autolink=true autoanchor=true bracket=round -->
 
 - [Classifications of the Nature of Data](#classifications-of-the-nature-of-data)
