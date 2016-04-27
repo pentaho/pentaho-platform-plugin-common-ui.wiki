@@ -81,6 +81,8 @@ Qualitative and Quantitative.
 * While ratio variables have, by definition, infinite steps, for the purpose of **selective perception**,
   only a few steps are distinguishable.
   * For example, to use the _color value_ for selective perception purposes, at most 4 to 5 steps can be used.
+  * So if the _color value_ is used to represent qualitative variables (or a discretization of a quantitative one), 
+    it is only effective up to 4 or 5 distinct variable values.
 
 #### Range (c.f. Bertin)
 
