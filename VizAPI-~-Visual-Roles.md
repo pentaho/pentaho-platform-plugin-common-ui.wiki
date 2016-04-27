@@ -25,12 +25,12 @@ Qualitative and Quantitative.
   * **I**nterval
     * numbers
     * date timestamp, a point in time
-      * represented as a number by means of a reference date
+      * represented as a number of time units in relation to a reference date
     * May have units of measure (e.g. °C).
     * Visual perception characteristics
       * Can evaluate differences proportionally: 
-        "The difference between these two is three times the 
-         difference between those other two".
+        "The difference between these two points is three times the 
+         difference between those other two points".
     * The difference between two _interval_ values is a _ratio_ value.
   * **R**atio
     * Numbers
