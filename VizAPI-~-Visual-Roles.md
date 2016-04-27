@@ -44,10 +44,6 @@ Qualitative and Quantitative.
         * some revised Stevens' classifications define
           an additional measurement level, "Absolute",
           that includes counts
-    * Examples:
-      * the angle span is a ratio variable,
-        but a vector's "direction", noted by an angle, 
-        is an interval variable.
     * Visual perception characteristics:
       * perception of proportion of a certain visual property 
         of two visual elements — Q
