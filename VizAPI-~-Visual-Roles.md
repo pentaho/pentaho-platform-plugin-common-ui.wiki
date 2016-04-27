@@ -1,6 +1,8 @@
 ## Classifications of the Nature of Data
 
-Existing classifications:
+The nature of data is fundamental to the concept of a _visual role_.
+Some existing classifications:
+
 * Levels of Measurement / Scale of Measure — by [S. S. Stevens](https://en.wikipedia.org/wiki/Level_of_measurement) 
 * Levels of Organization - by Jacques Bertin, in "Semiology of Graphics: Diagrams, Networks, Maps".
 
