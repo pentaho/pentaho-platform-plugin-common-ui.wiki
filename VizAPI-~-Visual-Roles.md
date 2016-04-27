@@ -1,31 +1,32 @@
-<!-- MarkdownTOC depth=0 autolink=true autoanchor=true-->
+<!-- MarkdownTOC depth=0 autolink=true autoanchor=true bracket=round -->
 
-- [Classifications of the Nature of Data][classifications-of-the-nature-of-data]
-  - [Stevens' **NOIR** classification][stevens-noir-classification]
-  - [Other][other]
-    - [Discrete vs Continuous][discrete-vs-continuous]
-    - [Length \(c.f. Bertin\)][length-cf-bertin]
-    - [Range \(c.f. Bertin\)][range-cf-bertin]
-- [Visual Properties][visual-properties]
-- [Visual Role Concept][visual-role-concept]
-  - [Visual Map][visual-map]
-- [Semantics of Visual Roles][semantics-of-visual-roles]
-  - [Nominal Visual Roles][nominal-visual-roles]
-    - [Multiple Data Properties][multiple-data-properties]
-  - [Ordinal Visual Roles][ordinal-visual-roles]
-  - [Quantitative Visual Roles][quantitative-visual-roles]
-- [How to make access to `attrs` easier][how-to-make-access-to-attrs-easier]
-- [Nested Visual Role Values and Bubbling][nested-visual-role-values-and-bubbling]
-- [`dataType` attribute and type unions][datatype-attribute-and-type-unions]
-- [Validation][validation]
-  - [Data type consistency][data-type-consistency]
-- [Support for Drag & Drop operations][support-for-drag--drop-operations]
-- [Editor Control That Edits a Visual Role][editor-control-that-edits-a-visual-role]
-- [Geographical role requirements of visual roles][geographical-role-requirements-of-visual-roles]
-- [Deep data property references][deep-data-property-references]
+- [Classifications of the Nature of Data](#classifications-of-the-nature-of-data)
+  - [Stevens' **NOIR** classification](#stevens-noir-classification)
+  - [Other](#other)
+    - [Discrete vs Continuous](#discrete-vs-continuous)
+    - [Length \(c.f. Bertin\)](#length-cf-bertin)
+    - [Range \(c.f. Bertin\)](#range-cf-bertin)
+- [Visual Properties](#visual-properties)
+- [Visual Role Concept](#visual-role-concept)
+  - [Visual Map](#visual-map)
+- [Semantics of Visual Roles](#semantics-of-visual-roles)
+  - [Nominal Visual Roles](#nominal-visual-roles)
+    - [Multiple Data Properties](#multiple-data-properties)
+  - [Ordinal Visual Roles](#ordinal-visual-roles)
+  - [Quantitative Visual Roles](#quantitative-visual-roles)
+- [How to make access to `attrs` easier](#how-to-make-access-to-attrs-easier)
+- [Nested Visual Role Values and Bubbling](#nested-visual-role-values-and-bubbling)
+- [`dataType` attribute and type unions](#datatype-attribute-and-type-unions)
+- [Validation](#validation)
+  - [Data type consistency](#data-type-consistency)
+- [Support for Drag & Drop operations](#support-for-drag--drop-operations)
+- [Editor Control That Edits a Visual Role](#editor-control-that-edits-a-visual-role)
+- [Geographical role requirements of visual roles](#geographical-role-requirements-of-visual-roles)
+- [Deep data property references](#deep-data-property-references)
 
 <!-- /MarkdownTOC -->
 
+<a name="classifications-of-the-nature-of-data"></a>
 # Classifications of the Nature of Data
 
 The nature of data is fundamental to the concept of _visual role_.
@@ -38,6 +39,7 @@ The following are existing classifications:
 In all known classifications, there are two major classes:
 Qualitative and Quantitative.
 
+<a name="stevens-noir-classification"></a>
 ## Stevens' **NOIR** classification
 
 * Qualitative
@@ -80,8 +82,10 @@ Qualitative and Quantitative.
         of two visual elements — Q
       * e.g. size, position with 0 
 
+<a name="other"></a>
 ## Other
 
+<a name="discrete-vs-continuous"></a>
 ### Discrete vs Continuous
 
 * Qualitative
@@ -96,6 +100,7 @@ Qualitative and Quantitative.
     * At best, a relevant distinction exists between _integers_ and all other number types
     * All numbers use a linear scale for visual encoding.
 
+<a name="length-cf-bertin"></a>
 ### Length (c.f. Bertin)
 
 * The number of distinct values in a dataset/data property
@@ -115,12 +120,14 @@ Qualitative and Quantitative.
   * So if the _color value_ is used to represent qualitative variables (or a discretization of a quantitative one), 
     it is only effective up to 4 or 5 distinct variable values.
 
+<a name="range-cf-bertin"></a>
 ### Range (c.f. Bertin)
 
 * The ratio between the highest and lowest value in the dataset / visual variable
 * By definition, only applies to ratios...
 * Related concept: the smallest perceptible difference (significance/precision)
 
+<a name="visual-properties"></a>
 # Visual Properties
 
 Bertin identifies eight visual properties, organized into two main groups,
@@ -158,6 +165,7 @@ _Planar_ and _Retinal_:
 Each of the visual properties has an associated organization level that reflects its ability
 to represent the different types of data levels of organization (or of measurement).
 
+<a name="visual-role-concept"></a>
 # Visual Role Concept
 
 Visual roles are intimately related with visual properties.
@@ -170,6 +178,7 @@ Visual roles are exposed as part of the interface of a visualization,
 effectively decoupling it from concrete datasets.
 The user can then map visual roles to compatible data properties of any dataset.
 
+<a name="visual-map"></a>
 ## Visual Map
 
 The **visual map** is a set of visual role mappings
@@ -185,6 +194,7 @@ Examples include:
 2. defining a calculated data property
 3. defining the _natural order_ of a data property (which defaults to "dataset first occurrence order")
 
+<a name="semantics-of-visual-roles"></a>
 # Semantics of Visual Roles
 
 Visual roles enable specifying a mapping between data and visual representation.
@@ -199,6 +209,7 @@ the purposes of visual
 **identification** (from visual to data).
 These can, however, serve the purposes of **artistic** representation of data.
 
+<a name="nominal-visual-roles"></a>
 ## Nominal Visual Roles
 
 A visual role is _nominal_ if it can (only) 
@@ -220,6 +231,7 @@ display "my/foo/viz" with
 Escaping the explicit _group by_ semantics is only possible if the data properties 
 are known to be a **key** of the dataset being represented.
 
+<a name="multiple-data-properties"></a>
 ### Multiple Data Properties
 
 When multiple data properties play a nominal visual role, 
@@ -235,6 +247,7 @@ Visualizations may represent _qualitative_ visual roles of multiple data propert
 1. By concatenating the textual values of data properties, in the specified order.
 2. By displaying the hierarchical structure arising from an ordered, multi-level grouping.
 
+<a name="ordinal-visual-roles"></a>
 ## Ordinal Visual Roles
 
 A visual role is _ordinal_ if it can visually represent:
@@ -297,6 +310,7 @@ Ordinal visual roles can visually represent order. What _order_?
 Whenever an explicitly stated ordering is partial (returns 0 for two non-identical values), 
 the natural ordering (a total order) is used as fallback to establish order.
 
+<a name="quantitative-visual-roles"></a>
 ## Quantitative Visual Roles
 
 A visual role is _quantitative_ if it can visually represent:
@@ -559,6 +573,7 @@ define(["pentaho/visual/base"], function(modelFactory) {
 });
 ```
 
+<a name="how-to-make-access-to-attrs-easier"></a>
 # How to make access to `attrs` easier
 
 1. Being able to specify a custom base Property class that supports a direct `attrs` property?
@@ -588,6 +603,7 @@ define(["pentaho/visual/base"], function(modelFactory) {
     });
    ```
 
+<a name="nested-visual-role-values-and-bubbling"></a>
 # Nested Visual Role Values and Bubbling
 
 A `VisualRoleMapping` contains a list of nested complexes, `VisualRoleMappingAttribute`.
@@ -604,6 +620,7 @@ The new `isOwned` attribute of `Property` will give complexes the ability to hav
 
 Owned properties, however, only solve part of the problem.
 
+<a name="datatype-attribute-and-type-unions"></a>
 # `dataType` attribute and type unions
 
 Type unions can increase the expressiveness of the _metadata model_.
@@ -612,6 +629,7 @@ For now, only a single type will be supported.
 Modal visual roles need to specify `Element` and 
 validate with a custom `validate` method.
 
+<a name="validation"></a>
 # Validation
 
 1. If the `data` property is `null` consider "valid" (or emit no errors);
@@ -633,6 +651,7 @@ or most of these validations can only be performed by the containing complex...
 
 The above `isOwned` concept allows access to the owner complex's other properties.
 
+<a name="data-type-consistency"></a>
 ## Data type consistency
 
 For _qualitative_ visual roles that accept multiple data properties, 
@@ -645,6 +664,7 @@ so multiple, different data types may make sense.
 
 Any consistency rules must be implemented by visualizations using the `validate` method.
 
+<a name="support-for-drag--drop-operations"></a>
 # Support for Drag & Drop operations
 
 As an initial approach some duplication of the validation code would be allowed.
@@ -657,11 +677,13 @@ As an initial approach some duplication of the validation code would be allowed.
   2. countMin, countMax
   3. Other custom validations (unit/crossed) ?
 
+<a name="editor-control-that-edits-a-visual-role"></a>
 # Editor Control That Edits a Visual Role
 
 Implications of a nested type like the visual role.
 It's a custom control anyway, so nesting is handled explicitly.
 
+<a name="geographical-role-requirements-of-visual-roles"></a>
 # Geographical role requirements of visual roles
 
 We initially thought to use a generic metadata pairing scheme between a 
@@ -683,6 +705,7 @@ Additional, possible behaviors include:
 
 Further analysis of actual needs is necessary.
 
+<a name="deep-data-property-references"></a>
 # Deep data property references
 
 In a future revision.
