@@ -74,7 +74,7 @@ Qualitative and Quantitative.
   * Short (<= 4)
     * Binary (yes/no)
   * Long  (> 15)
-* Applies directly to qualititive variables.
+* Applies directly to qualitative variables.
 * Can also be applied to quantitative, continuous variables, 
   if these are divided into steps or classes,
   or to quantitative, discrete variables (like counts).
