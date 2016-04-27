@@ -186,6 +186,9 @@ display "my/foo/viz" with
   "x" = group by family, product
 ```
 
+Escaping the explicit _group by_ semantics is only possible if the data properties 
+are known to be a **key** of the dataset being represented.
+
 #### Multiple Data Properties
 
 When multiple data properties play a nominal visual role, 
