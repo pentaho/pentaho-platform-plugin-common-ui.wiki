@@ -2,6 +2,7 @@
 Pentaho Millennium Falcon
 :numbered:
 :toc: preamble
+:idprefix:
 
 // The following preamble text (or any other) is necessary, or the toc doesn't show...
 Design considerations on visual roles
