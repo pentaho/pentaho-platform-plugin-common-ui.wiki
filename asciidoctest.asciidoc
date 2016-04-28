@@ -114,14 +114,8 @@ _Planar_ and _Retinal_:
     *** Rectangular or Polar coordinates
 * *Retinal*
   ** *Size* (Ratio)
-    *** area: &nbsp;
-      <span style="font-size:10px">○</span>
-      <span style="font-size:15px">○</span>
-      <span style="font-size:25px">○</span>
-    *** line stroke width: &nbsp;
-      <span style="font-size:10px">—</span>
-      <span style="font-size:15px">—</span>
-      <span style="font-size:25px">—</span>
+    *** area
+    *** line stroke width
     *** length: &nbsp; |⟷|
   ** *Orientation* (Ordinal)
     *** of line: ── ╱ │ ╲ ──
