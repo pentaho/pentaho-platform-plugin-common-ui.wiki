@@ -120,9 +120,7 @@ _Planar_ and _Retinal_:
   ** *Orientation* (Ordinal)
     *** of line: ── ╱ │ ╲ ──
   ** *Color Hue* (Nominal)
-    *** +++<span style="color:red;font-weight:bold">red</span>,
-           <span style="color:green;font-weight:bold">green</span>,
-           <span style="color:blue;font-weight:bold">blue</span>+++
+    *** [red]*red*, [green]*green*, [blue]*blue*
   ** *Color Value* (Ordinal)
     *** brightness
   ** *Texture* (Ordinal)
