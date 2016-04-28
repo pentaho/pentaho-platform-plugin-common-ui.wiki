@@ -1,5 +1,4 @@
 = VizAPI ~ Visual Roles
-Pentaho
 :toc:
 
 == Classifications of the Nature of Data
@@ -17,44 +16,44 @@ Qualitative and Quantitative.
 === Stevens' *NOIR* classification
 
 * Qualitative
-  * -> Individuals, Qualities, Categories, Classes, Names, Ordinals
-  * **N**ominal
-    * Visual perception characteristics (c.f. Berkin):
-      * association, similarity, grouping -- ≡
-      * selection, differentiation, distinction -- ≠
-    * The visual representation does not communicate any universally accepted, 
-      intrinsic order amongst the visual elements.
-  * **O**rdinal
-    * Visual perception characteristics (c.f. Berkin):
-      * order -- O
+  ** -> Individuals, Qualities, Categories, Classes, Names, Ordinals
+  ** **N**ominal
+    *** Visual perception characteristics (c.f. Berkin):
+      **** association, similarity, grouping -- ≡
+      **** selection, differentiation, distinction -- ≠
+    *** The visual representation does not communicate any universally accepted, 
+        intrinsic order amongst the visual elements.
+
+  ** **O**rdinal
+    *** Visual perception characteristics (c.f. Berkin):
+      **** order -- O
+
 * Quantitative
-  * -> Quantities
-  * **I**nterval
-    * numbers
-    * date timestamp, a point in time
-      * represented as a number of time units in relation to a reference date
-    * May have units of measure (e.g. °C).
-    * Visual perception characteristics
-      * Can evaluate differences proportionally: 
-        "The difference between these two points is three times the 
-         difference between those other two points".
-    * The difference between two _interval_ values is a _ratio_ value.
-  * **R**atio
-    * Numbers
-    * "A ratio scale possesses a meaningful (unique and non-arbitrary) zero value."
-    * Special cases
-      * "Countinuous" ratios
-        * Have units of measure
-        * Are scalable (as in changing the unit of measurement)
-      * "Counts"
-        * _discrete_, unitless, not scalable ratios
-        * some revised Stevens' classifications define
-          an additional measurement level, "Absolute",
-          that includes counts
-    * Visual perception characteristics:
-      * perception of proportion of a certain visual property 
-        of two visual elements -- Q
-      * e.g. size, position with 0 
+  ** -> Quantities
+  ** **I**nterval
+    *** numbers
+    *** date timestamp, a point in time
+      **** represented as a number of time units in relation to a reference date
+    *** May have units of measure (e.g. °C).
+    *** Visual perception characteristics
+      **** Can evaluate differences proportionally: 
+           "The difference between these two points is three times the 
+           difference between those other two points".
+    *** The difference between two _interval_ values is a _ratio_ value.
+  ** **R**atio
+    *** Numbers
+    *** "A ratio scale possesses a meaningful (unique and non-arbitrary) zero value."
+    *** Special cases
+      **** "Countinuous" ratios
+        ***** Have units of measure
+        ***** Are scalable (as in changing the unit of measurement)
+      **** "Counts"
+        ***** _discrete_, unitless, not scalable ratios
+        ***** some revised Stevens' classifications define an additional measurement level, 
+              "Absolute", that includes counts
+    *** Visual perception characteristics:
+      **** perception of proportion of a certain visual property of two visual elements -- Q
+      **** e.g. size, position with 0 
 
 === Other
 
@@ -78,7 +77,7 @@ Qualitative and Quantitative.
 * The number of distinct values that a visual representation can perceptibly communicate.
 * Classes of
   ** ?Normal? `[5, 15]`
-  ** Short (<= 4)
+  ** Short (\<= 4)
    *** Binary (yes/no)
   ** Long  (> 15)
 * Applies directly to qualitative variables.
