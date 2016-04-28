@@ -347,7 +347,7 @@ While we could also leave to the user interface the job of giving the sense of a
 the model would still need to provide a way to know which visual roles were related and in what ways.
 Overall, the modal visual roles seem to be a good bet.
 
-=== Downcasting Data to a Lower Level Visual Role
+=== Downcasting Data for playing a Lower Level Visual Role
 
 When a non-modal, _qualitative_ visual role is played by a _quantitative_ data property, 
 the visual role cannot represent all of the richness (information) of the data property's values.
