@@ -37,12 +37,12 @@ Qualitative and Quantitative.
     *** May have units of measure (e.g. °C).
     *** Visual perception characteristics
       **** Can evaluate differences proportionally: 
-           "The difference between these two points is three times the 
-           difference between those other two points".
+           "`The difference between these two points is three times the 
+           difference between those other two points`".
     *** The difference between two _interval_ values is a _ratio_ value.
   ** **R**atio
     *** Numbers
-    *** "A ratio scale possesses a meaningful (unique and non-arbitrary) zero value."
+    *** "`A ratio scale possesses a meaningful (unique and non-arbitrary) zero value.`"
     *** Special cases
       **** "Countinuous" ratios
         ***** Have units of measure
@@ -220,7 +220,6 @@ A visual role is _ordinal_ if it can visually represent:
 Ordinal visual roles can visually represent order. What _order_?
 
 . the direct or reversed _natural_ order of values:
-  +
   ```sql
   display "my/foo/viz" with
     "x" = group by family, product
@@ -228,7 +227,6 @@ Ordinal visual roles can visually represent order. What _order_?
   ```
  
 . an explicit partial or total order of the values, given by a list of the values in the desired order:
-  +
   ```sql
   display "my/foo/viz" with
     "x" = group by family, product
@@ -236,7 +234,6 @@ Ordinal visual roles can visually represent order. What _order_?
   ```
  
 . the lexicographical order of the values' textual representation:
-  +
   ```sql
   display "my/foo/viz" with
     "x" = group by family, product
@@ -244,7 +241,6 @@ Ordinal visual roles can visually represent order. What _order_?
   ```
 
 . the (natural) order of the value of **an aggregation over each group**:
-  +
   ```sql
   display "my/foo/viz" with
     "x" = group by family, product
@@ -252,7 +248,6 @@ Ordinal visual roles can visually represent order. What _order_?
   ```
 
 . the number of rows in each group
-  +
   ```sql
   display "my/foo/viz" with
     "x" = group by family, product
@@ -260,7 +255,6 @@ Ordinal visual roles can visually represent order. What _order_?
   ```
 
 . the order defined by a custom comparer function
-  +
   ```sql
   display "my/foo/viz" with
     "x" = group by family, product
