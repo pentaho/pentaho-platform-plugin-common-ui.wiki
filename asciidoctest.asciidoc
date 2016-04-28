@@ -1,8 +1,14 @@
 = VizAPI ~ Visual Roles
 Pentaho Millennium Falcon
-:numbered:
-:toc: preamble
+//:numbered: // messes toc links... 
+//:toc: preamble
+:library: Asciidoctor
 :idprefix:
+:numbered:
+:imagesdir: images
+:toc: manual
+:css-signature: demo
+:toc-placement: preamble
 
 // The following preamble text (or any other) is necessary, or the toc doesn't show...
 Design considerations on visual roles
