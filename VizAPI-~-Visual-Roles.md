@@ -430,13 +430,13 @@ The user would be able to specify a visual role's measurement level as one of:
  *   ]
  * }
  * 
- * {
+ * y: {
  *   attrs: [
  *     {name: "sales", aggr: "sum"}
  *   ]
  * }
  *
- * {
+ * y: {
  *   attrs: [
  *     {aggr: "count"}
  *   ]
