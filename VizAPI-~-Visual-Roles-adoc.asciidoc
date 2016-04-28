@@ -1,6 +1,9 @@
 = VizAPI ~ Visual Roles
 Pentaho Millennium Falcon
-//:numbered: // messes toc links... see https://github.com/github/markup/issues/293
+// messes toc links... 
+// see https://github.com/github/markup/issues/293
+// and https://github.com/github/markup/issues/596
+//:numbered:
 :toc: manual
 :toc-placement: preamble
 :icons: // enable admonition icons
