@@ -71,7 +71,7 @@ Qualitative and Quantitative.
     *** Thus, in many contexts, _discrete_ is synonymous with _categorical_, _nominal_ or _ordinal_.      
 * Quantitative
   ** The mathematical concepts around the degree of "continuity" of numbers are "interesting"
-    *** see the topics https://en.wikipedia.org/wiki/Real_line[real line], continuum, density
+    *** see the topics: https://en.wikipedia.org/wiki/Real_line[real line], continuum, density
   ** _discrete_:   integers, rationals, irrationals
   ** _continuous_: reals
     *** The degree of "continuity" of numbers doesn't seem to surface much in visual representation
