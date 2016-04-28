@@ -1,5 +1,7 @@
 = VizAPI ~ Visual Roles
+Pentaho Millenium Falcon
 :toc:
+:toc-placement: preamble
 
 == Classifications of the Nature of Data
 
@@ -8,8 +10,8 @@ The nature of data is fundamental to the concept of _visual role_.
 The following are existing classifications:
 
 * Levels of Measurement / Scale of Measure -- by https://en.wikipedia.org/wiki/Level_of_measurement[S. S. Stevens] 
-* Levels of Organization - by Jacques Bertin, in "Semiology of Graphics: Diagrams, Networks, Maps".
-
+* Levels of Organization -- see <<semiology>>.
+  
 In all known classifications, there are two major classes:
 Qualitative and Quantitative.
 
@@ -499,7 +501,8 @@ define(function() {
 
 === Example usage
 
-```js
+[source,js]
+----
 define(["pentaho/visual/base"], function(modelFactory) {
   
   return function(context) {
@@ -514,7 +517,7 @@ define(["pentaho/visual/base"], function(modelFactory) {
             name: "color",
             label: "Color",
             description: "The color visual role.",
-            isOwned: true, // New Property attribute
+            isOwned: true, // // <1>
             type: {
               base: "pentaho/visual/role/qualitative",
               props: {
@@ -527,7 +530,8 @@ define(["pentaho/visual/base"], function(modelFactory) {
     });
   };
 });
-```
+----
+<1> New `Property` attribute
 
 == How to make access to `attrs` easier
 
@@ -662,3 +666,8 @@ Further analysis of actual needs is necessary.
 == Deep data property references
 
 In a future revision.
+
+== Bibliography
+
+[bibliography]
+- [[[semiology]]] Jacques Bertin. "Semiology of Graphics: Diagrams, Networks, Maps."
