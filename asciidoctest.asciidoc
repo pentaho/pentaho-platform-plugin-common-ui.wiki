@@ -624,7 +624,7 @@ so multiple, different data types may make sense.
 
 Any consistency rules must be implemented by visualizations using the `validate` method.
 
-== Support for Drag & Drop operations
+=== Support for Drag & Drop operations
 
 As an initial approach some duplication of the validation code would be allowed.
 
