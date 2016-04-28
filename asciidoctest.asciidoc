@@ -1,7 +1,10 @@
 = VizAPI ~ Visual Roles
-Pentaho Millenium Falcon
-:toc:
-:toc-placement: preamble
+Pentaho Millennium Falcon
+:numbered:
+:toc: preamble
+
+// The following preamble text (or any other) is necessary, or the toc doesn't show...
+Design considerations on visual roles
 
 == Classifications of the Nature of Data
 
@@ -197,7 +200,7 @@ display "my/foo/viz" with
 Escaping the explicit _group by_ semantics is only possible if the data properties 
 are known to be a *key* of the dataset being represented.
 
-=== Multiple Data Properties
+==== Multiple Data Properties
 
 When multiple data properties play a nominal visual role, 
 the one-to-one correspondence is from 
@@ -533,7 +536,7 @@ define(["pentaho/visual/base"], function(modelFactory) {
 ----
 <1> New `Property` attribute
 
-== How to make access to `attrs` easier
+=== How to make access to `attrs` easier
 
 . Being able to specify a custom base Property class that supports a direct `attrs` property?
 
@@ -563,7 +566,7 @@ define(["pentaho/visual/base"], function(modelFactory) {
   });
   ```
 
-== Nested Visual Role Values and Bubbling
+=== Nested Visual Role Values and Bubbling
 
 A `VisualRoleMapping` contains a list of nested complexes, `VisualRoleMappingAttribute`.
 Changes to its `attrs` property or to its elements will _not_ be visible to the visual model, 
