@@ -11,9 +11,6 @@ Pentaho Millennium Falcon
 // When there is no preamble text, this is required to force toc creation...
 toc::[]
 
-A **Visualization** is constituted by a **Model** and a **View** class.
-This document focuses on the lifecycle and interface of a visualization's _view_.
-
 == View Construction
 
 The view is given a model instance of a supported model type at construction time. 
