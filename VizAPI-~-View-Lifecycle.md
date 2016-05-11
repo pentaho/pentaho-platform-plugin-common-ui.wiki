@@ -133,18 +133,24 @@ The DOM node's contents do not need to be cleared out, or its other properties r
 
 ```js
 var ViewInterface = {
-  // Creates a new view instance, in an invalid state (does not update immediately).
-  new: (modelOrModelSpec : Model | Object, 
-            keyArgs: {
-                // Indicates if model changes automatically queue the view for update
-                autoUpdate: boolean = true, 
-                
-                // Called when the DOM node is created. Can also use the "did:update" event.
-                mount: function(domNode)
-           });
   
-  _autoUpdate: boolean;
-  _onMount:    function; // released when called the first time.
+  // Creates a new view instance, in an invalid state (does not update immediately).
+  //
+  // keyArgs: {
+  //    // Optional initial state
+  //    state: {},
+  //    
+  //    // Indicates if model changes automatically queue the view for update
+  //    autoUpdate: boolean = true
+  //}
+  constructor: function(model, keyArgs) {
+    
+  },
+  
+  // Object?
+  getState: function() {}, 
+  
+  _autoUpdate: boolean,
 
   // Gets the DOM node created by the view, or null, if not yet created.
   get domNode() : DOMNode;
@@ -178,11 +184,12 @@ var ViewInterface = {
   _updateSelection() : Promise;
 
   // Update related events
+  event "did:create";
+  
   event "will:update";
   event "did:update";
-  event "error:update";
-  event "cancel:update";
-
+  event "rejected:update";
+  
   // Event methods
   on(eventName : string, listener: function) : IDisposable;
   off(...);
