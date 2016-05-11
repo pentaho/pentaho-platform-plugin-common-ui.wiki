@@ -273,7 +273,7 @@ var ViewInterface = {
   
   // Internal Regions bit map. Inherited.
   // Additional bits can be defined through
-  // VisualBase.extends({
+  // VisualBase.extend({
   //   bits: [ "layout", "footer" ] 
   // });
   _bits: {
