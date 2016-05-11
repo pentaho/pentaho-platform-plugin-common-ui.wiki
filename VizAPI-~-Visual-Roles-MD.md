@@ -1,33 +1,3 @@
-# Table Of Contents
-
-<!-- MarkdownTOC depth=0 autolink=true autoanchor=true bracket=round -->
-
-- [Classifications of the Nature of Data](#classifications-of-the-nature-of-data)
-  - [Stevens' **NOIR** classification](#stevens-noir-classification)
-  - [Other](#other)
-    - [Discrete vs Continuous](#discrete-vs-continuous)
-    - [Length \(c.f. Bertin\)](#length-cf-bertin)
-    - [Range \(c.f. Bertin\)](#range-cf-bertin)
-- [Visual Properties](#visual-properties)
-- [Visual Role Concept](#visual-role-concept)
-  - [Visual Map](#visual-map)
-- [Semantics of Visual Roles](#semantics-of-visual-roles)
-  - [Nominal Visual Roles](#nominal-visual-roles)
-    - [Multiple Data Properties](#multiple-data-properties)
-  - [Ordinal Visual Roles](#ordinal-visual-roles)
-  - [Quantitative Visual Roles](#quantitative-visual-roles)
-- [How to make access to `attrs` easier](#how-to-make-access-to-attrs-easier)
-- [Nested Visual Role Values and Bubbling](#nested-visual-role-values-and-bubbling)
-- [`dataType` attribute and type unions](#datatype-attribute-and-type-unions)
-- [Validation](#validation)
-  - [Data type consistency](#data-type-consistency)
-- [Support for Drag & Drop operations](#support-for-drag--drop-operations)
-- [Editor Control That Edits a Visual Role](#editor-control-that-edits-a-visual-role)
-- [Geographical role requirements of visual roles](#geographical-role-requirements-of-visual-roles)
-- [Deep data property references](#deep-data-property-references)
-
-<!-- /MarkdownTOC -->
-
 <a name="classifications-of-the-nature-of-data"></a>
 # Classifications of the Nature of Data
 
