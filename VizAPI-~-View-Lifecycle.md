@@ -113,7 +113,7 @@ The width and height properties given to a visualization represent the available
 
 A view stores state in model properties. Some of these properties could be provided only by an advanced user, or these could be always hidden (browsable:false). This has the advantage that state is serialized along with the model.
 
-This has implications with multiple views sharing a model.
+This has implications with multiple views sharing a model or a model knowing a specific view type.
 
 Also, I wonder, if setting a state property should be listened to by the viz exactly in the same way as other properties intended for external control?
 
