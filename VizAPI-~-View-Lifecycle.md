@@ -46,11 +46,13 @@ The main form of communication with the view should be through its model.
 Initially, a view must be fully rendered. However, finer grained rendering updates are necessary for performance and usability reasons.
 
 Three types of update operations were identified:
+
 1. Full-render (the initial render must be full).
 2. Resize-render — the size (`width` or `height`) has changed.
 3. Selection-render — the selection filter (`selectionFilter`) has changed.
 
 Each update type "cleans" a part or aspect of the view that was considered dirty (or invalid) — its **invalid bits**, respectively:
+
 1. all
 2. size
 3. selection
@@ -94,6 +96,7 @@ Certain changes to the model may not be observable by it. This occurs when the c
 ## Knowing When a View is Ready
 
 Use cases:
+
 1. Receive back the created DOM node and append it to the DOM container
 2. Know when a snapshot picture can be taken (printing)
 3. Showing a spinning-wheel when busy
