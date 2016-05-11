@@ -79,8 +79,8 @@ However, finer grained updates are necessary for performance and usability reaso
 Three types of update operations were identified:
 
 . Full-update
-. Resize-update — the size (`width` or `height`) has changed
-. Selection-update — the selection filter (`selectionFilter`) has changed
+. Resize-update -- the size (`width` or `height`) has changed
+. Selection-update -- the selection filter (`selectionFilter`) has changed
 
 Each update type "cleans" a part or aspect of the view that was considered dirty (or invalid) — 
 its *invalid bits*, respectively:
@@ -94,7 +94,7 @@ When a view is constructed, it has *all* bit invalid.
 Specific visualization types may have advantage in supporting additional invalid bits and update types, 
 so the bits set should be extensible.
 
-== Change Batch and Invalid State - Deferred Updating
+== Change Batch and Invalid State -- Deferred Updating
 
 CAUTION: For now, we've opted to not schedule updates, 
 and thus to processing them synchronously in the change events.
@@ -151,7 +151,7 @@ For these cases, and still be able to support fine-grained updates that normal p
 it will be possible to *touch* a model property, resulting in a "will:change"/"did:change" event being emitted, 
 as if the property's value had actually changed.
  
-== Reasons for an update Method
+== Reasons for an Update Method
 
 . To be able to not immediately update a view at construction time
 . To support the manual update scenario
@@ -193,7 +193,7 @@ in which a view can be displayed without any scrolling.
 The view can render at any size it wants. 
 It is the container's responsibility to decide what to do with underflow and overflow situations.
 
-== Could multiple view instances share a model instance?
+== Could Multiple View Instances share a Model Instance?
 
 We didn't find a convincing use case for this.
 However, we did find useful that two model instances could share a data table instance.
@@ -203,7 +203,7 @@ we would link their models' selection filters, explicitly, through events.
 
 == View State
 
-=== Stored in the Model?
+=== Stored In the Model?
 
 A view would store its state as model properties. 
 These could be provided only by advanced users (`Property.Type#isAdvanced = true`), 
@@ -213,7 +213,7 @@ This would have the advantage that view state would be serialized along with the
 This solution has the implication that it would be hard for a model not 
 to be dependent on a specific view type.
 
-=== Stored beside the Model?
+=== Stored Beside the Model?
 
 The view controls its own internal state.
 Uses the state model implementation it likes and needs only to be able to receive the initial state
