@@ -31,7 +31,7 @@ The best scenario is if a view creates its own DOM node:
   5. there is no need to reset the DOM node when disposed (for reuse by others)
   6. there is no need to reset a given DOM node before rendering to it (because it was just created)
 
-### When is the DOM node is created?
+### When is the DOM node created?
 
 The first update/render creates the node.
 
