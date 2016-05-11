@@ -94,7 +94,7 @@ When a view is constructed, it has *all* bit invalid.
 Specific visualization types may have advantage in supporting additional invalid bits and update types, 
 so the bits set should be extensible.
 
-== Change Batch and Invalid State — Deferred Updating
+== Change Batch and Invalid State -- Deferred Updating
 
 CAUTION: For now, we've opted to not schedule updates, 
 and thus to processing them synchronously in the change events.
