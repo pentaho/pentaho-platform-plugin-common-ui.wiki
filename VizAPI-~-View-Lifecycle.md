@@ -17,6 +17,7 @@ A single DOM node was considered sufficient.
 ### Can a view use a different root DOM node throughout its lifetime?
 
 We didn't find a use case where this feature would be important.
+
 We would support it solely in the name of flexibility.
 Supporting it, however, would require a View to manage additional states, like _attached_ and _detached_.
 So we chose simplicity, for now, and assumed that a view's DOM node cannot change.
@@ -56,7 +57,8 @@ view.on("did:create", function() {
 The view listens to changes in its model, reported by its "did:change" event.
 This means that a view knows when it gets out of sync with its model 
 (but not necessarily that it automatically updates when changes occur).
-The main form of communication with the view should be through its model.
+
+**The main form of communication with the view is through its model.**
 
 ## Update Types and Invalidation
 
@@ -72,18 +74,20 @@ Three types of update operations were identified:
 Each update type "cleans" a part or aspect of the view that was considered dirty (or invalid) — 
 its **invalid bits**, respectively:
 
-1. all
-2. size
-3. selection
+1. **all**
+2. **size**
+3. **selection**
+
+When a view is constructed, it has **all** bit invalid.
 
 Specific visualization types may have advantage in supporting additional invalid bits and update types, 
 so the bits set should be extensible.
 
 ## Change Batch and Invalid State — Deferred Updating
 
-For now, we've opted to not schedule updates and processing them synchronously in the change events.
-This can be developed later. Another related feature, **model transactions**, 
-may also avoid the need for this altogether.
+**NOTE**: For now, we've opted to not schedule updates, and thus to processing them synchronously in the change events.
+The deferred updates feature can be developed later, if needed.
+Another related feature, **model transactions**, may also avoid the need for this altogether.
 
 ---
 
@@ -122,12 +126,12 @@ Use cases:
 
 ## Container Framework Lifecycle Integration
 
-Providing an `autoUpdate` option would allow for better CDF and Angular integration, 
+Providing an `isAutoUpdate` option would allow for better CDF and Angular integration, 
 while still supporting the convenient, default auto-update behavior.
 
 ## Touching the Model
 
-For now, we don't see a need for this, 
+**NOTE**: For now, we don't see a need for this, 
 as we are being able to model everything we need to with 
 the client metadata model and there's already have a kind of "event bubbling" in place.
 
@@ -139,12 +143,12 @@ For these cases, and still be able to support fine-grained updates that normal p
 it will be possible to **touch** a model property, resulting in a "will:change"/"did:change" event being emitted, 
 as if the property's value had actually changed.
  
-## Reasons for an Update Method
+## Reasons for an `update` Method
 
-1. Supporting not immediately updating a view at construction time
-2. Supporting the manual update mode
+1. To be able to not immediately update a view at construction time
+2. To support the manual update scenario
 3. In auto mode and if deferred updates exist, 
-   allows to force starting an update, instead of having to wait for a queued update.
+   enables forcing an immediate update, and not having to wait for the scheduled one.
 
 ## Knowing When a View is Ready
 
@@ -177,7 +181,7 @@ view.on("rejected:update", function() {
 ## Size and Scrolling
 
 The width and height properties given to a visualization represent the available container size 
-in which a view can be displayed without any scrolling. 
+in which a view can be displayed without any scrolling.
 The view can render at any size it wants. 
 It is the container's responsibility to decide what to do with underflow and overflow situations.
 
@@ -186,7 +190,7 @@ It is the container's responsibility to decide what to do with underflow and ove
 We didn't find a convincing use case for this.
 However, we did find useful that two model instances could share a data table instance.
 
-For sharing selection between two visualizations, linking their models selection filters must be done explicitly through events.
+For sharing selection between two visualizations, we would link their models' selection filters, explicitly, through events.
 
 ## View State
 
