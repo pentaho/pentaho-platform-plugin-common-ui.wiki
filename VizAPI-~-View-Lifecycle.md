@@ -261,7 +261,22 @@ var ViewInterface = {
     
   },
   
-  _autoUpdate: boolean,
+  // Internal Regions bit map. Inherited.
+  // Additional bits can be defined through
+  // VisualBase.extends({
+  //   bits: [ "layout", "footer" ] 
+  // });
+  _bits: {
+    all: 1,
+    size: 2,
+    selection: 4,
+    // custom user bits
+    layout: 8,
+    footer: 16
+  },
+
+  // >> Needs a public getter?
+  _isAutoUpdate: boolean,
 
   // Gets the DOM node created by the view, or null, if not yet created.
   get domNode() : DOMNode;
@@ -270,7 +285,8 @@ var ViewInterface = {
   get model() : !Model;
   
   // Gets a value that indicates if the view is in sync with the model.
-  get isValid() : boolean;
+  // >> Needs to be public?
+  get _isValid() : boolean;
 
   // called by event "did:change";
   _didChange: function(ev) {
