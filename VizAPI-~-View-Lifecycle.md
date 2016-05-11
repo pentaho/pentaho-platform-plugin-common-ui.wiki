@@ -387,7 +387,7 @@ model.type.defaultViewClass.then(function(BarView) {
 });
 ```
 
-If the view to be used is known, this code could be used instead: 
+If the view class to be used is already known, the following pure AMD code could be used instead: 
 ```js
 var dataSpec = {/* ... */};
 var data = new Table(dataSpec);
@@ -395,7 +395,7 @@ var data = new Table(dataSpec);
 var modelSpec = {width: 100, height: 200, data: data};
 var model = new Model(modelSpec);
 
-require(["pentaho/ccc/BarView"], function(BarView) {
+require(["my/BarView"], function(BarView) {
   var view = new BarView(model);
   
   view.on("did:create", function() {
