@@ -81,6 +81,12 @@ so the bits set should be extensible.
 
 ## Change Batch and Invalid State — Deferred Updating
 
+For now, we've opted to not schedule updates and processing them synchronously in the change events.
+This can be developed later. Another related feature, **model transactions**, 
+may also avoid the need for this altogether.
+
+---
+
 Multiple model changes could be made simultaneously in a single method call, 
 like with a model "set" method that would accept an object of property names and values to set would allow. 
 
@@ -114,12 +120,6 @@ Use cases:
 1. Changing width and height, results in a single render
 2. Grouping multiple changes improves performance
 
----
-
-For now, we've opted to not schedule updates and processing them synchronously in the change events.
-This can be developed later. Another related feature, **model transactions**, 
-may also avoid the need for this altogether.
-
 ## Container Framework Lifecycle Integration
 
 Providing an `autoUpdate` option would allow for better CDF and Angular integration, 
@@ -127,17 +127,17 @@ while still supporting the convenient, default auto-update behavior.
 
 ## Touching the Model
 
+For now, we don't see a need for this, 
+as we are being able to model everything we need to with 
+the client metadata model and there's already have a kind of "event bubbling" in place.
+
+---
+
 Certain changes to the model may not be observable by it. 
 This occurs when the contents of nested, native objects are changed. 
 For these cases, and still be able to support fine-grained updates that normal property changes allow, 
 it will be possible to **touch** a model property, resulting in a "will:change"/"did:change" event being emitted, 
 as if the property's value had actually changed.
-
----
-
-For now, we don't see a need for this, 
-as we are being able to model everything we need to with 
-the client metadata model and there's already have a kind of "event bubbling" in place.
  
 ## Reasons for an Update Method
 
@@ -185,6 +185,8 @@ It is the container's responsibility to decide what to do with underflow and ove
 
 We didn't find a convincing use case for this.
 However, we did find useful that two model instances could share a data table instance.
+
+For sharing selection between two visualizations, linking their models selection filters must be done explicitly through events.
 
 ## View State
 
