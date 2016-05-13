@@ -48,7 +48,7 @@ The best scenario is if a view creates its own DOM node:
   .. there is no need to reset the DOM node when disposed (for reuse by others)
   .. there is no need to reset a given DOM node before rendering to it (because it was just created)
 
-Some raised the concern on possible problems arising from rendering in a detached DOM node.
+IMPORTANT: Some raised the concern on possible problems arising from rendering in a detached DOM node.
 It looks like problems arise not on detached DOM nodes, but on hidden DOM nodes, 
 causing measuring functions like `getBBox` to fail, 
 as layout is disabled. So this does not seem to be a problem.
