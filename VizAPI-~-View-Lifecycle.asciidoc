@@ -55,7 +55,7 @@ as layout is disabled. So this does not seem to be a problem.
 
 WARNING: Some aspects of measurement _do_ result differently on a detached DOM node, 
 as the styles inherited from the future parent node are not taken into account when detached.
-We hope that this problem is rare, less important or has a workaround...
+We hope that this problem is rare, less important or has an acceptable workaround...
 
 === When is the DOM node created?
 
