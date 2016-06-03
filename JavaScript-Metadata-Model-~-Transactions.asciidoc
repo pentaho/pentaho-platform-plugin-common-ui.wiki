@@ -132,8 +132,8 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
 
   // To be sure that no error happens that would
   // prevent us from explicitly accepting, rejecting or exiting the scope,
-  // which would cause a (severe) memory leak, we should always use the scope's `using` method
-  // to enclose changes performed under it.
+  // which would cause a (severe) memory leak, we should always use 
+  // the scope's `using` method to enclose changes performed within it.
   var scope = context.enterChange();
   
   scope.using(function() {
