@@ -121,8 +121,6 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
   var context = new Context();
   var SunburstModel = context.get("my/viz/sunburst");
   
-  // Constructing a complex value or list does not use transactions or 
-  // cause change events.
   var model = SunburstModel({
     width: 200, 
     height: 200, 
@@ -145,5 +143,39 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
   
   // In case some other error occurs within the scope or the transaction fails to commit,
   // an error is still thrown back here, but the scope is never left hanging.
+});
+```
+
+=== Reading the committed state when under a transaction
+
+```js
+require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
+  var context = new Context();
+  var SunburstModel = context.get("my/viz/sunburst");
+  
+  var model = SunburstModel({
+    width: 200, 
+    height: 200, 
+    innerRadius: 0, 
+    outerRadius: 200
+  });
+
+  var scope = context.enterChange();
+  scope.using(function() {
+    model.innerRadius = 50;
+    model.outerRadius = 180;
+
+    expect(model.innerRadius).toBe(50);
+    expect(model.outerRadius).toBe(180);
+
+    // Wait, I need access to the old values...
+    // Ask the context for a read-committed scope:
+    context.beginCommitted().using(function() {
+      expect(model.innerRadius).toBe(0);
+      expect(model.outerRadius).toBe(200);
+    });
+
+    scope.accept();
+  });
 });
 ```
