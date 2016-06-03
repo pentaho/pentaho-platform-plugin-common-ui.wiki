@@ -20,7 +20,8 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
   var context = new Context();
   var SunburstModel = context.get("my/viz/sunburst");
   
-  // Constructing a complex value or list does not use transactions or cause change events
+  // Constructing a complex value or list does not use transactions or 
+  // cause change events.
   var model = SunburstModel({width: 200, height: 200});
 
   // When not within a transaction, **each** direct method or 
