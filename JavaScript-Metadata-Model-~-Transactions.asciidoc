@@ -114,7 +114,7 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
 });
 ```
 
-=== Be safe by using `using`
+=== Be safe with the using method
 
 ```js
 require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
