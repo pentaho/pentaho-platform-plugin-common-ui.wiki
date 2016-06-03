@@ -134,6 +134,13 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
   // the scope's `using` method to enclose changes performed within it.
   var scope = context.enterChange();
   
+  // If an error is caught by `using` and the transaction is 
+  // not resolved, it is rejected.
+  // Accepting the scope/transaction requires an explicit call to accept.
+  // If neither accept or reject are explicitly called, and no other error occurs,
+  // the scope is simply exited.
+  // The outer scope, if any, is restored, 
+  // along with its transaction and become the current scope and transaction.
   scope.using(function() {
     model.innerRadius = 50;
     model.outerRadius = 180;
@@ -160,17 +167,16 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
     outerRadius: 200
   });
 
-  var scope = context.enterChange();
-  scope.using(function() {
+  context.enterChange().using(function(scope) {
     model.innerRadius = 50;
     model.outerRadius = 180;
 
     expect(model.innerRadius).toBe(50);
     expect(model.outerRadius).toBe(180);
 
-    // Wait, I need access to the old values...
-    // Ask the context for a read-committed scope:
-    context.enterCommitted().using(function() {
+    // Wait, I need to access the old values...
+    // Ask the context for a _read-committed_ scope:
+    context.enterCommitted().using(function(nullScope) {
       expect(model.innerRadius).toBe(0);
       expect(model.outerRadius).toBe(200);
     });
