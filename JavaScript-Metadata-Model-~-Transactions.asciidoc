@@ -13,7 +13,7 @@ toc::[]
 
 == Examples
 
-=== As a consumer of transactional objects
+=== Consuming transactional objects
 
 ```js
 require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
@@ -59,7 +59,7 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
 });
 ```
 
-=== As a consumer that groups changes
+=== Grouping changes
 
 ```js
 require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
