@@ -1,0 +1,44 @@
+= JavaScript Metadata Model ~ Transactions
+Pentaho Millennium Falcon
+// messes toc links... 
+// see https://github.com/github/markup/issues/293
+// and https://github.com/github/markup/issues/596
+//:numbered:
+:toc: manual
+:toc-placement: preamble
+:icons: // enable admonition icons
+
+// When there is no preamble text, this is required to force toc creation...
+toc::[]
+
+== Examples
+
+=== As a consumer of transactional objects
+
+```js
+require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
+  var context = new Context();
+  var SunburstModel = context.get("my/viz/sunburst");
+  
+  // Constructing a complex value or list does not use transactions or cause change events
+  var model = SunburstModel({width: 200, height: 200});
+
+  // When not within a transaction, **each** direct method or property setter call that mutates the instance
+  // causes a transaction to be implicitly created and events to fire for the resulting changes.
+  // If a `will:change` event listener cancels the changes, 
+  // the implicit transaction is rejected and **an error is thrown** back to the caller.
+  try {
+    model.innerRadius = 50;
+  } catch(ex) {
+    // Changes were rejected.
+    console.log(ex, model.innerRadius);
+  }
+
+  try {
+    model.outerRadius = 180;
+  } catch(ex) {
+    // Changes were rejected.
+    console.log(ex, model.outerRadius);
+  }
+});
+```
