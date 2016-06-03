@@ -170,7 +170,7 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
 
     // Wait, I need access to the old values...
     // Ask the context for a read-committed scope:
-    context.beginCommitted().using(function() {
+    context.enterCommitted().using(function() {
       expect(model.innerRadius).toBe(0);
       expect(model.outerRadius).toBe(200);
     });
