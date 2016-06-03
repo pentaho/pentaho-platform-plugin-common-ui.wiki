@@ -113,3 +113,37 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
   // we have _exited_ from it and cannot act on it anymore.
 });
 ```
+
+=== Be safe by using `using`
+
+```js
+require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
+  var context = new Context();
+  var SunburstModel = context.get("my/viz/sunburst");
+  
+  // Constructing a complex value or list does not use transactions or 
+  // cause change events.
+  var model = SunburstModel({
+    width: 200, 
+    height: 200, 
+    innerRadius: 0, 
+    outerRadius: 200
+  });
+
+  // To be sure that no error happens that would
+  // prevent us from explicitly accepting, rejecting or exiting the scope,
+  // which would cause a (severe) memory leak, we should always use the scope's `using` method
+  // to enclose changes performed under it.
+  var scope = context.enterChange();
+  
+  scope.using(function() {
+    model.innerRadius = 50;
+    model.outerRadius = 180;
+
+    scope.accept();
+  });
+  
+  // In case some other error occurs within the scope or the transaction fails to commit,
+  // an error is still thrown back here, but the scope is never left hanging.
+});
+```
