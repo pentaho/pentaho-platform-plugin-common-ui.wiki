@@ -22,7 +22,12 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
   
   // Constructing a complex value or list does not use transactions or 
   // cause change events.
-  var model = SunburstModel({width: 200, height: 200});
+  var model = SunburstModel({
+    width: 200, 
+    height: 200, 
+    innerRadius: 0, 
+    outerRadius: 200
+  });
 
   // When not within a transaction, **each** direct method or 
   // property setter call that mutates the instance
@@ -35,14 +40,76 @@ require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
     model.innerRadius = 50;
   } catch(ex) {
     // Changes were rejected.
-    console.log(ex, model.innerRadius);
+    expect(model.innerRadius).toBe(0);
+    throw ex;
   }
+
+  // Successful changes are obviously readily available.
+  expect(model.innerRadius).toBe(50);
 
   try {
     model.outerRadius = 180;
   } catch(ex) {
     // Changes were rejected.
-    console.log(ex, model.outerRadius);
+    expect(model.outerRadius).toBe(200);
+    throw ex;
   }
+
+  expect(model.outerRadius).toBe(100);
+});
+```
+
+=== As a consumer that groups changes
+
+```js
+require(["pentaho/type/Context", "my/viz/sunburst"], function(Context) {
+  var context = new Context();
+  var SunburstModel = context.get("my/viz/sunburst");
+  
+  // Constructing a complex value or list does not use transactions or 
+  // cause change events.
+  var model = SunburstModel({
+    width: 200, 
+    height: 200, 
+    innerRadius: 0, 
+    outerRadius: 200
+  });
+
+  // Using a transaction makes sure that several changes 
+  // are committed or rejected as a whole.
+  // Listeners of `will:change` events are notified a single time 
+  // to validate/process the whole set of changes.
+  // Transactions belong to one context, and capture the changes 
+  // made to every instance of that context 
+  // while it is the current (or ambient) transaction.
+  // Transactions are not managed directly, 
+  // but through a **transaction scope**, and the easiest way to create one
+  // is using the context's `enterChange` method.
+  var scope = context.enterChange();
+  model.innerRadius = 50;
+
+  // Changes made under a transaction are temporary, 
+  // but are immediately readable.
+  expect(model.innerRadius).toBe(50);
+
+  model.outerRadius = 180;
+  expect(model.outerRadius).toBe(180);
+  
+  // Accept the changes. Prepare for a rejection error.
+  try {
+    scope.accept();
+  } catch(ex) {
+    // Changes were rejected.
+    expect(model.innerRadius).toBe(0);
+    expect(model.outerRadius).toBe(200);
+    throw ex;
+  }
+
+  // Changes were successfully committed.
+  expect(model.innerRadius).toBe(50);
+  expect(model.outerRadius).toBe(180);
+
+  // In any case, after accepting the scope, 
+  // we have _exited_ from it and cannot act on it anymore.
 });
 ```
