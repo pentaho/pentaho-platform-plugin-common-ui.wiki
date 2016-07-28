@@ -57,6 +57,9 @@ WARNING: Some aspects of measurement _do_ result differently on a detached DOM n
 as the styles inherited from the future parent node are not taken into account when detached.
 We hope that this problem is rare, less important or has an acceptable workaround...
 
+WARNING: The jQuery DataTable plugin does not support this approach as it initializes its jQuery instances
+by listening **at the document level** for jQuery DataTable events...
+
 === When is the DOM node created?
 
 The first update creates the node.
