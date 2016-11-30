@@ -1,4 +1,4 @@
-= Web Client Platform
+= Debugging in the Web Client Platform
 Pentaho Millennium Falcon
 // messes toc links...
 // see https://github.com/github/markup/issues/293
