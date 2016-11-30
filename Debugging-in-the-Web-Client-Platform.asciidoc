@@ -12,7 +12,7 @@ Pentaho Millennium Falcon
 // When there is no preamble text, this is required to force toc creation...
 toc::[]
 
-== Debugging
+== Debugging can be hard
 
 Debugging client-side code can be hard for several reasons.
 
@@ -38,13 +38,13 @@ that its property `context` as being of type `constructor`. We have no clue on w
 On the other hand, the `__changeDidHandle` property is an instance of a named constructor,
 `pentaho_lang_IEventRegistrationHandle`.
 
-=== Using URL debug flags
+== Using URL debug parameters
 
 For a browser environment,
 debugging control related flags can be specified in the direct window/frame in
 which code is running or, if not found here, in the top-level window.
 
-==== Specifying `debug=true`
+=== Specifying `debug=true`
 
 By specifying the `debug` url parameter with value `true`,
 we immediately get unminified/unobfuscated code back,
@@ -61,7 +61,7 @@ The console might start displaying helpful information:
 
 image::images/Debugging_ConsoleDebugLevel3.png[Console with Debug Level 3]
 
-==== Specifying `debug=true&debugLevel=4`
+=== Specifying `debug=true&debugLevel=4`
 
 The following are the standard information levels:
 
