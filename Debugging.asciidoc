@@ -93,7 +93,7 @@ https://github.com/pentaho/pentaho-platform-plugin-common-ui/tree/master/package
 namespace,
 are aware of the client platform's current debug level and react accordingly.
 
-When `debugLevel` is at least 4, i.e., `debug`, `Base.js` classes are compiled in a special way such
+When `debugLevel` is at least 4, i.e., `debug`, `Base.js` classes are constructed in a special (but less performant) way such
 that all of its methods have proper names (relevant for stack trace information) and
 that all instances that these create show up properly annotated in the variables inspector debug windows.
 
