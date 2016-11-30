@@ -1,6 +1,6 @@
 = Web Client Platform
 Pentaho Millennium Falcon
-// messes toc links... 
+// messes toc links...
 // see https://github.com/github/markup/issues/293
 // and https://github.com/github/markup/issues/596
 //:numbered:
@@ -15,9 +15,106 @@ toc::[]
 
 Debugging client-side code can be hard for several reasons.
 
-One is that code may be minified and, possibly, even obfuscated. Code can look like this:
+One reason is that code may be minified and, possibly, even obfuscated.
+Code can look a lot like this:
 
+image::images/Debugging_ObfuscatedCode.png[Obfuscated Code]
 
-Another is that JavaScript code lends itself to creating anonymous functions and this, in turn, can lead to hard to read call-stacks and to unintelligible variables' watch information — as anonymous constructors construct objects that the debugger annotates as being instances of "constructor", "object", "class", etc., depending on the JavaScript class "emulation" library and of the specific debugger. Code could looks like this:
+Another reason is that JavaScript code lends itself to creating anonymous functions and
+this, in turn, can lead to hard to read call-stacks and to
+unintelligible variables' watch information —
+as anonymous constructors construct objects that the debugger annotates as being instances
+of "Constructor", "Object", "Class", etc.,
+depending on the JavaScript class "emulation" library and of the specific debugger.
+So, even if code is not minified or obfuscated, the variables inspector could look like this:
+
+image::images/Debugging_UnintelligibleVariables.png[Unintelligible Variables Window]
+
+Note that `this` and `__model` are annotated with type `Object` and
+`context` with type `constructor`. We have no clue of what these objects are...
+
+On the other hand, the `__changeDidHandle` property is an instance of a named constructor,
+`pentaho_lang_IEventRegistrationHandle`.
 
 === Using URL debug flags
+
+For a browser environment,
+debugging control related flags can be specified in the direct window/frame in
+which code is running or, if not found here, in the top-level window.
+
+==== Specifying `debug=true`
+
+By specifying the `debug` url parameter with value `true`,
+we immediately get unminified/unobfuscated code back,
+as the following shows:
+
+image::images/Debugging_UnminifiedUnobfuscatedCode.png[Unminified - Unobfuscated Code]
+
+Note that this is only possible if the server is bundled with _source_ resources
+(or their source maps).
+
+At the same time, the "debug level" is set to a default of 3,
+which corresponds to the "Information" level.
+The console might start displaying helpful information:
+
+image::images/Debugging_ConsoleDebugLevel3.png[Console with Debug Level 3]
+
+==== Specifying `debug=true&debugLevel=4`
+
+The following are the standard information levels:
+
+[options="header"]
+|========================================================
+|Number | Level           | Description
+|0      |none             | No information is logged.
+|1      |error, exception | Includes error information.
+|2      |warn             | Includes also events that might be represent a problem or not.
+|3      |info             | Includes also general information.
+|4      |debug, log       | Includes also information that is relevant to **debug** an application.
+|5      |trace            | Includes also highly detailed debugging information.
+|========================================================
+
+These are defined in
+https://github.com/pentaho/pentaho-platform-plugin-common-ui/blob/master/package-res/resources/web/pentaho/util/debug/InformationLevels.js[InformationLevels.js].
+
+Client-side libraries like
+https://github.com/webdetails/ccc[CCC],
+https://github.com/webdetails/cdf[CDF],
+and any
+https://github.com/pentaho/pentaho-platform-plugin-common-ui/blob/master/package-res/resources/web/pentaho/lang/Base.js[Base.js]
+derived types,
+like those of the
+https://github.com/pentaho/pentaho-platform-plugin-common-ui/tree/master/package-res/resources/web/pentaho/visual[pentaho/visual]
+namespace (the Viz API 3.0),
+and of the
+https://github.com/pentaho/pentaho-platform-plugin-common-ui/tree/master/package-res/resources/web/pentaho/visual[pentaho/data]
+namespace,
+are aware of the client platform's current debug level and react accordingly.
+
+When `debugLevel` is at least 4, i.e., `debug`, `Base.js` classes are compiled in a special way such
+that all of its methods have proper names (relevant for stack trace information) and
+that all instances that these create show up properly annotated in the variables inspector debug windows.
+
+Let's see this in action. The following figure shows the variables inspector showing the
+same object previously displayed, but that now, can be identified as being an instance of the class
+`pentaho.visual.ccc.heatGrid.View`:
+
+
+image::images/Debugging_variablesHGView.png[Intelligible Variables Inspector]
+
+It is also possible to see that its `model` property holds an instance of the class
+`pentaho.visual.ccc.heatGrid.Model`.
+The latter, also contains a `color` property -- a visual role property -- that contains an instance of
+`pentaho.visual.role.QuantitativeMapping#`. Note the `#` sign --
+this indicates that the type `pentaho.visual.role.QuantitativeMapping` was derived, anonymously, once.
+
+The following figure shows how the `DataTable` object that is contained in the model's `data` property looks like,
+inside:
+
+image::images/Debugging_variablesDataTable.png[DataTable Variables Inspector]
+
+It has a `model` property which contains a `pentaho.data.Model` that holds
+the column (or attributes) metadata of the table.
+The table has four attributes, each of type `pentaho.data.Attribute`.
+
+You have no excuse to continue in the dark anymore!
