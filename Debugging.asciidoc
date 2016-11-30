@@ -22,7 +22,7 @@ image::images/Debugging_ObfuscatedCode.png[Obfuscated Code]
 
 Another reason is that JavaScript code lends itself to creating anonymous functions and
 this, in turn, can lead to hard to read call-stacks and to
-unintelligible variables' watch information —
+unintelligible information in variables' inspector windows —
 as anonymous constructors construct objects that the debugger annotates as being instances
 of "Constructor", "Object", "Class", etc.,
 depending on the JavaScript class "emulation" library and of the specific debugger.
