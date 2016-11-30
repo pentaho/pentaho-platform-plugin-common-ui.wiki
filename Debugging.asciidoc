@@ -6,6 +6,7 @@ Pentaho Millennium Falcon
 //:numbered:
 :toc: manual
 :toc-placement: preamble
+:toclevels: 4
 :icons: // enable admonition icons
 
 // When there is no preamble text, this is required to force toc creation...
@@ -43,7 +44,7 @@ For a browser environment,
 debugging control related flags can be specified in the direct window/frame in
 which code is running or, if not found here, in the top-level window.
 
-==== Specifying debug true
+==== Specifying `debug=true`
 
 By specifying the `debug` url parameter with value `true`,
 we immediately get unminified/unobfuscated code back,
