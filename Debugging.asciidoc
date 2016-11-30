@@ -1,0 +1,23 @@
+= Web Client Platform
+Pentaho Millennium Falcon
+// messes toc links... 
+// see https://github.com/github/markup/issues/293
+// and https://github.com/github/markup/issues/596
+//:numbered:
+:toc: manual
+:toc-placement: preamble
+:icons: // enable admonition icons
+
+// When there is no preamble text, this is required to force toc creation...
+toc::[]
+
+== Debugging
+
+Debugging client-side code can be hard for several reasons.
+
+One is that code may be minified and, possibly, even obfuscated. Code can look like this:
+
+
+Another is that JavaScript code lends itself to creating anonymous functions and this, in turn, can lead to hard to read call-stacks and to unintelligible variables' watch information — as anonymous constructors construct objects that the debugger annotates as being instances of "constructor", "object", "class", etc., depending on the JavaScript class "emulation" library and of the specific debugger. Code could looks like this:
+
+=== Using URL debug flags
