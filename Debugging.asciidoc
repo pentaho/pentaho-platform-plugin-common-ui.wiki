@@ -26,7 +26,8 @@ unintelligible information in variables' inspector windows —
 as anonymous constructors construct objects that the debugger annotates as being instances
 of "Constructor", "Object", "Class", etc.,
 depending on the JavaScript class "emulation" library and of the specific debugger.
-So, even if code is not minified or obfuscated, the variables inspector could look like this:
+So, even if code is not minified or obfuscated, 
+the variables inspector can still look a lot like this:
 
 image::images/Debugging_UnintelligibleVariables.png[Unintelligible Variables Window]
 
