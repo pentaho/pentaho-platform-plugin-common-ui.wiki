@@ -119,4 +119,4 @@ It has a `model` property which contains a `pentaho.data.Model` that holds
 the column (or attributes) metadata of the table.
 The table has four attributes, each of type `pentaho.data.Attribute`.
 
-You have no excuse to continue in the dark anymore!
+You have no more excuses to continue debugging in the dark!
