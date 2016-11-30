@@ -15,8 +15,8 @@ toc::[]
 
 Debugging client-side code can be hard for several reasons.
 
-One reason is that code may be minified and, possibly, even obfuscated.
-Code can look a lot like this:
+One reason is that code may be minified and, possibly, even obfuscated, 
+and can look a lot like this:
 
 image::images/Debugging_ObfuscatedCode.png[Obfuscated Code]
 
