@@ -98,7 +98,7 @@ that all of its methods have proper names (relevant for stack trace information)
 that all instances that these create show up properly annotated in the variables inspector debug windows.
 
 Let's see this in action. The following figure shows the variables inspector showing the
-same object previously displayed, but that now, can be identified as being an instance of the class
+same object previously displayed, but that now can be recognized as being an instance of the class
 `pentaho.visual.ccc.heatGrid.View`:
 
 
