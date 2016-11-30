@@ -31,8 +31,8 @@ the variables inspector can still look a lot like this:
 
 image::images/Debugging_UnintelligibleVariables.png[Unintelligible Variables Window]
 
-Note that `this` and `__model` are annotated with type `Object` and
-`context` with type `constructor`. We have no clue of what these objects are...
+Note that `this` and its property `__model` are annotated as being of type `Object` and
+that its property `context` as being of type `constructor`. We have no clue on what these objects really are...
 
 On the other hand, the `__changeDidHandle` property is an instance of a named constructor,
 `pentaho_lang_IEventRegistrationHandle`.
